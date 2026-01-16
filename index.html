@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Wishes | Eternal Elegance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #0a0a0a;
+            --foreground: #ffffff;
+            --primary: #d4af37; /* Gold */
+            --primary-muted: rgba(212, 175, 55, 0.2);
+            --card-bg: #121212;
+            --font-serif: 'Playfair Display', serif;
+            --font-display: 'Cinzel', serif;
+            --font-sans: 'Lora', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        canvas#goldDust {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 0;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9), transparent);
+            backdrop-filter: blur(5px);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: color 0.5s;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background-color: var(--primary);
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: none;
+            padding-top: 8rem;
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Section */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-line {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--primary), transparent);
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa8232);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--primary-muted);
+            border-radius: 50px;
+            color: var(--primary);
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            transition: all 0.5s;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            border-color: var(--primary);
+            background-color: rgba(212, 175, 55, 0.05);
+            color: white;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Story Section */
+        .chapter {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 8rem;
+            align-items: center;
+        }
+
+        .chapter-img {
+            aspect-ratio: 3/4;
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .chapter-img::after {
+            content: '';
+            position: absolute;
+            inset: 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            pointer-events: none;
+        }
+
+        .chapter-content h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .divider {
+            width: 50px;
+            height: 1px;
+            background-color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        /* Memories Section */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .memory-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.5s, border-color 0.5s;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .memory-img {
+            aspect-ratio: 4/5;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .memory-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .memory-year {
+            font-family: var(--font-display);
+            color: var(--primary);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Wishes Section */
+        .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .wish-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .wish-card::before {
+            content: '❦';
+            color: var(--primary);
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+        }
+
+        #musicToggle {
+            background: transparent;
+            border: 1px solid var(--primary-muted);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        #musicToggle:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .chapter { grid-template-columns: 1fr; gap: 2rem; }
+            h1 { font-size: 3.5rem; }
+            nav ul { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="goldDust"></canvas>
+
+    <nav>
+        <ul>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#story" class="nav-link">Story</a></li>
+            <li><a href="#memories" class="nav-link">Memories</a></li>
+            <li><a href="#wishes" class="nav-link">Wishes</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="active">
+            <div class="hero-line"></div>
+            <p style="color: var(--primary); letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1.5rem;">A Special Moment</p>
+            <h1>Celebrating <br><span style="font-family: var(--font-serif); font-style: italic; -webkit-text-fill-color: white; font-size: 0.8em; opacity: 0.9;">Elegance & Grace</span></h1>
+            <p class="subtitle">"May your days be filled with the warmth of the sun, and your nights with the beauty of the stars."</p>
+            <a href="#story" class="btn nav-link">BEGIN THE JOURNEY</a>
+        </section>
+
+        <!-- Story Section -->
+        <section id="story">
+            <div class="chapter">
+                <div class="chapter-img" style="background-image: url('https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&q=80&w=1740');"></div>
+                <div class="chapter-content">
+                    <p style="color: var(--primary); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.7rem; margin-bottom: 1rem;">Chapter I</p>
+                    <h2>The Beginning</h2>
+                    <div class="divider"></div>
+                    <p style="color: rgba(255,255,255,0.7); font-family: var(--font-serif); font-size: 1.1rem; line-height: 2;">
+                        Like a fine vintage, some things only grow more precious with time. 
+                        Every moment has led to this beautiful celebration of life and love.
+                        We cherish the path that brought us here, adorned with memories of gold.
+                    </p>
+                </div>
+            </div>
+            <div class="chapter" style="direction: rtl; text-align: left;">
+                <div class="chapter-img" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop');"></div>
+                <div class="chapter-content" style="direction: ltr;">
+                    <p style="color: var(--primary); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.7rem; margin-bottom: 1rem;">Chapter II</p>
+                    <h2>The Journey</h2>
+                    <div class="divider"></div>
+                    <p style="color: rgba(255,255,255,0.7); font-family: var(--font-serif); font-size: 1.1rem; line-height: 2;">
+                        Through every season, your light has shone brightly, illuminating the lives of those around you.
+                        Today isn't just a date on a calendar; it is a tribute to your enduring spirit and grace.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memories Section -->
+        <section id="memories">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <p style="color: var(--primary); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.7rem; margin-bottom: 1rem;">Gallery</p>
+                <h2 style="font-family: var(--font-display); font-size: 3rem;">Cherished Memories</h2>
+            </div>
+            <div class="memory-grid">
+                <div class="memory-card">
+                    <div class="memory-img" style="background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1740');"></div>
+                    <div class="memory-info">
+                        <span class="memory-year">2020</span>
+                        <h3 style="font-family: var(--font-display); margin-bottom: 1rem;">A Night to Remember</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.7; font-family: var(--font-serif); font-style: italic;">"The laughter echoed through the hall as we raised our glasses."</p>
+                    </div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-img" style="background-image: url('https://images.unsplash.com/photo-1549417229-aa67d3263c09?auto=format&fit=crop&q=80&w=1587');"></div>
+                    <div class="memory-info">
+                        <span class="memory-year">2021</span>
+                        <h3 style="font-family: var(--font-display); margin-bottom: 1rem;">Golden Hour</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.7; font-family: var(--font-serif); font-style: italic;">"Nature painted the sky in colors that matched your radiant smile."</p>
+                    </div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-img" style="background-image: url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&q=80&w=1740');"></div>
+                    <div class="memory-info">
+                        <span class="memory-year">2022</span>
+                        <h3 style="font-family: var(--font-display); margin-bottom: 1rem;">Quiet Reflection</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.7; font-family: var(--font-serif); font-style: italic;">"Peace found us in the simple moments of silence shared together."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes Section -->
+        <section id="wishes">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <p style="color: var(--primary); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.7rem; margin-bottom: 1rem;">Messages of Love</p>
+                <h2 style="font-family: var(--font-display); font-size: 3rem;">Warm Wishes</h2>
+            </div>
+            <div class="wish-grid">
+                <div class="wish-card">
+                    <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem; color: var(--primary);">A Golden Year</h3>
+                    <p style="font-family: var(--font-serif); font-style: italic; opacity: 0.8;">"May this year bring you the elegance of the stars and the warmth of the sun. Wishing you a birthday as magnificent as you are."</p>
+                </div>
+                <div class="wish-card">
+                    <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem; color: var(--primary);">Eternal Elegance</h3>
+                    <p style="font-family: var(--font-serif); font-style: italic; opacity: 0.8;">"To the one who brings light to the darkest nights. Your love is the most precious treasure."</p>
+                </div>
+                <div class="wish-card">
+                    <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem; color: var(--primary);">Timeless Moments</h3>
+                    <p style="font-family: var(--font-serif); font-style: italic; opacity: 0.8;">"Celebrating the grace and beauty you bring into the world. Have a truly splendid birthday."</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="audio-controls">
+        <button id="musicToggle" title="Toggle Music">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        </button>
+    </div>
+
+    <!-- Hidden audio element -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Navigation Logic
+        const links = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const targetId = link.getAttribute('href').substring(1);
+                
+                // Update Nav UI
+                links.forEach(l => l.classList.remove('active'));
+                document.querySelector(`nav a[href="#${targetId}"]`).classList.add('active');
+
+                // Update Sections
+                sections.forEach(s => {
+                    s.classList.remove('active');
+                    if (s.id === targetId) s.classList.add('active');
+                });
+            });
+        });
+
+        // Gold Dust Animation
+        const canvas = document.getElementById('goldDust');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+            const count = Math.floor(window.innerWidth / 8);
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.5 + 0.5,
+                    speedY: Math.random() * 0.4 + 0.1,
+                    opacity: Math.random() * 0.5 + 0.1
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#d4af37";
+
+            particles.forEach(p => {
+                ctx.globalAlpha = p.opacity;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                p.y -= p.speedY;
+                if (p.y < 0) {
+                    p.y = canvas.height;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', () => {
+            resize();
+            createParticles();
+        });
+
+        resize();
+        createParticles();
+        draw();
+
+        // Music Logic
+        const music = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicToggle.style.opacity = "0.5";
+            } else {
+                music.play().catch(e => console.log("User interaction required for audio"));
+                musicToggle.style.opacity = "1";
+            }
+            isPlaying = !isPlaying;
+        });
+    </script>
+</body>
+</html>
